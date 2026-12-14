@@ -1,0 +1,20 @@
+{
+    "folder-color.pathColors": [
+        {
+            "filePath": "Restaurante\\app.py",
+            "color": "foldercolorizer.color_00afd7"
+        },
+        {
+            "filePath": "Restaurante\\templates\\index.html",
+            "color": "foldercolorizer.color_af0000"
+        },
+        {
+            "filePath": "Restaurante\\static\\style.css",
+            "color": "foldercolorizer.color_d75f00"
+        },
+        {
+            "filePath": "Restaurante\\database.py",
+            "color": "foldercolorizer.color_005fff"
+        }
+    ]
+}

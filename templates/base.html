@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Grano d'Oro - Rstaurante{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    
+
+        <nav class="navbar">
+            <div class="brand">
+                <a href="/">
+                    🥟Grano d'Oro🍕</a>
+            </div>
+            <a href="/">Cardapio</a>
+            <a href="/pedidos">Pedidos & Cozinha</a>
+            <a href="/cadastro" class="btn-destaque">+ Novo Prato</a>
+        </nav>
+        <main class="container">
+            {% with msgs = get flashed_menssages(with_categories=true) %}
+                {% if msgs %}
+                    {% for cat, msg in msgs %}
+                        <div class="alerta {{ cat}}">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% clock conteudo %}{% endblock %}
+
+        </main>
+</body>
+</html>
