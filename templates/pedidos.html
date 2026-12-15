@@ -72,11 +72,46 @@
                         {% if ped['observacao'] %}
                             <br><small class="obs">Obs: {{ ped['observacao'] }}</small>
                         {% endif %}
-
                     </td>
-                    </small>
+                    <td><strong>R$ {{ "%.2f"|format(ped['prato_preco'] * ped['quantidade']) }}</strong></td>
+                    <td>
+                        <span class="Status" {{ 'pronto' if ped['status'] == 'pronto' else 'preparo' }}>
+                            {{ ped['status'] }}
+                        </span>
                     </td>
-
+                    <td>
+                        {% if ped['status'] != 'pronto' %}
+                        <a href="/pedidos/concluir/{{ ped['id'] }}" class="btn-concluir">Concluir</a>
+                    {% else %}
+                        <span>Entregue</span>
+                    {% endif %}
+                    </td>
                 </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">Nenhum pedido na fila no momento</td>
+                </tr>
+              {% endfor %}  
         </tbody>
     </table>
+
+    <script>
+        function adicionarItem() {
+            const lista = document.getElementById("lista-item");
+            const primeiroItem = lista.querySelector(".item-pedido");
+            const novoItem = primeiroItem.cloneNode(true);
+
+            // Reseta a quantidade de novo item para 1
+            novoItem.querySelector("input[type='number']").value = 1;
+            lista.appendChild(novoitem);
+        }
+
+        function removerItem(botao) {
+            const lista = document.getElementById("lista-item");
+            // só remove se houver mais de 1 item na tela 
+            if (lista.querySelectorAll(".item-pedido").length > 1) {
+                botao.closets(".item-pedido").remove();
+            }
+        }
+    </script>
+{% endblock %}

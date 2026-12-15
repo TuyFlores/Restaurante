@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titulo %}Novo Prato - Grano d'Oro{% endblock %}
+
+{% block conteudo %}
+    <h1>Adicionar Prato ao cardapio</h1>
+
+    <form method="POST" class="formulario">
+        <div class="campo">
+            <label for="nome">Nome do Prato:</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Pizza Margharitta" required>
+        </div>
+        <div class="campo-duplo">
+            <div class="campo">
+                <label for="categoria">Categoria:</label>
+                <select name="categoria" id="categoria">
+                    <option value="Pizzas"></option>
+                    <option value="Sobremesas"></option>
+                    <option value="Bebidas"></option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="preco">Preço (R$):</label>
+                <input type="number" id="preco" name="preco" step="0.01" min="1" placeholder="39.90" required>
+            </div>
+        </div>
+        <div class="campo">
+            <label for="imagem_url">Link da foto (URL da internet)</label>
+            <input type="url" id="imagem_url" name="imagem_url" placeholder="https://exemplo.com/foto-do-prato.jpg">
+        </div>
+
+        <div class="campo">
+            <label for="descricao">Descrição / Ingredientes:</label>
+            <textarea name="descricao" id="descricao" rows="3" placeholder="Descreva os Ingredientes e acompanhamentos..." required></textarea>
+        </div>
+        <button type="submit" class="bnt-salvar">Salvar no Cardapio</button>
+    </form>
+    {% endblock %}

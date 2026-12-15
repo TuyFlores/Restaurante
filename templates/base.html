@@ -29,5 +29,12 @@
             {% clock conteudo %}{% endblock %}
 
         </main>
+        <footer class="footer">
+            <p>Grano d'Oro Restaurante &copy; <span id="ano"></span> - Projeto web com Python, Flask e SQLite</p>
+        </footer>
+
+        <script>
+            document.getElementById("ano").textContent = new Date ().getFullYear();
+        </script>
 </body>
 </html>
