@@ -2,10 +2,13 @@ import sqlite3
 
 BANCO = "restaurante.db"
 
+
 def conectar():
     con = sqlite3.connect(BANCO)
     con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON;")
     return con
+
 
 def criar_tabelas():
     con = conectar()
@@ -36,83 +39,152 @@ def criar_tabelas():
     con.commit()
     con.close()
 
+
 def popular_iniciais():
     con = conectar()
     total = con.execute("SELECT COUNT(*) FROM cardapio").fetchone()[0]
     if total == 0:
         iniciais = [
             (
-                "Smash Burger Artesanal",
-                "Lanches",
-                "Dois blends de 100g, cheddar cremoso, bacon crocante e maionese da casa no pão brioche.",
-                34.90,
-                "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
-                1
+                "Boscaiolla",
+                "Pizzas",
+                "Molho de tomate pelati, muçarela ou búfala, cogumelos e algum tipo de carne curada ou fresca, como linguiça ou panceta.",
+                64.90,
+                "IMG/boscaiola.png",
+                1,
             ),
             (
-                "Pizza Margherita Napoletana",
+                "Margherita",
                 "Pizzas",
                 "Molho de tomate pelati, mussarela de búfala, manjericão fresco e azeite extravirgem.",
                 52.00,
-                "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600",
-                1
+                "IMG/margherita.jpg",
+                1,
             ),
             (
-                "Filé à Parmegiana",
-                "Pratos Executivos",
-                "Filé empanado crocante coberto com molho artesanal e queijo gratinado. Acompanha arroz e fritas.",
+                "Quattro Stagi",
+                "Pizzas",
+                "Base de molho de tomate e queijo muçarela, dividida em quatro partes com alcachofra, presunto cozido, cogumelos e azeitonas pretas.",
                 46.50,
-                "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=600",
-                1
+                "IMG/quattrostagi.png",
+                1,
             ),
             (
-                "Suco Natural de Laranja",
+                "Quattro Formaggi",
+                "Pizzas",
+                "Combinação de quatro tipos de queijo derretidos sobre a massa, geralmente muçarela, gorgonzola, parmesão e provolone.",
+                55.00,
+                "IMG/quattrofor.jpg",
+                1,
+            ),
+            (
+                "Espumante Lambrusco",
                 "Bebidas",
-                "Copo de 400ml espremido na hora, sem adição de açúcar.",
-                11.00,
-                "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=600",
-                1
+                "Espumante italiano de uvas Lambrusco com notas de frutas vermelhas e aroma frutado.",
+                85.00,
+                "IMG/Espumante.png",
+                1,
             ),
             (
-                "Brownie com Sorvete",
+                "Aperol",
+                "Bebidas",
+                "Bebida italiana de sabor cítrico, preparada com laranja, ervas e especiarias, em uma versão refrescante sem álcool.",
+                25.00,
+                "IMG/Aperol.jpg",
+                1,
+            ),
+            (
+                "Verdicchio",
+                "Bebidas",
+                "Vinho branco italiano com notas cítricas, aromas florais e um toque refrescante e mineral.",
+                200.00,
+                "IMG/Verdicchio.jpg",
+                1,
+            ),
+            (
+                "Soda Italiana",
+                "Bebidas",
+                "Bebida refrescante preparada com água com gás, xarope de frutas, gelo e um toque de limão.",
+                22.00,
+                "IMG/Soda.jpg",
+                1,
+            ),
+            (
+                "Limonada",
+                "Bebidas",
+                "Bebida refrescante preparada com limão siciliano, água com gás, açúcar e gelo.",
+                15.00,
+                "IMG/Limonada.jpg",
+                1,
+            ),
+            (
+                "Tiramisu",
                 "Sobremesas",
-                "Brownie quente de chocolate meio amargo com bola de sorvete de creme e calda.",
-                22.90,
-                "https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600",
-                1
-            )
+                "Sobremesa italiana preparada com biscoitos embebidos em café, creme de mascarpone e cacau em pó.",
+                35.00,
+                "IMG/Tiramisu.webp",
+                1,
+            ),
+            (
+                "Gelato Limone",
+                "Sobremesas",
+                "Sorvete italiano cremoso e refrescante, preparado com limão siciliano, leite, açúcar e um toque cítrico.",
+                30.00,
+                "IMG/Limone.jpg",
+                1,
+            ),
+            (
+                "Gelato Cioccolato",
+                "Sobremesas",
+                "Sorvete italiano cremoso, preparado com chocolate, leite, açúcar e cacau.",
+                30.00,
+                "IMG/Cioccolato.jpg",
+                1,
+            ),
+            (
+                "Gelato Nocciola e gianduia",
+                "Sobremesas",
+                "Gelato italiano cremoso, preparado com avelãs selecionadas, chocolate e pasta de gianduia.",
+                30.00,
+                "IMG/Nocciola.jpg",
+                1,
+            ),
         ]
         con.executemany(
             """
             INSERT INTO cardapio (nome, categoria, descricao, preco, imagem_url, disponivel)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
-            iniciais
+            iniciais,
         )
         con.commit()
     con.close()
 
+
 # --- CRUD CARDÁPIO ---
 def listar_cardapio(categoria=None, termo=None):
     con = conectar()
+    filtros = []
+    parametros = []
+
     if categoria:
-        dados = con.execute(
-            "SELECT * FROM cardapio WHERE categoria = ? ORDER BY disponivel DESC, nome ASC",
-            (categoria,)
-        ).fetchall()
-    elif termo:
-        dados = con.execute(
-            """
-            SELECT * FROM cardapio 
-            WHERE nome LIKE ? OR descricao LIKE ? OR categoria LIKE ?
-            ORDER BY disponivel DESC, nome ASC
-            """,
-            (f"%{termo}%", f"%{termo}%", f"%{termo}%")
-        ).fetchall()
-    else:
-        dados = con.execute("SELECT * FROM cardapio ORDER BY disponivel DESC, categoria ASC, nome ASC").fetchall()
+        filtros.append("categoria = ?")
+        parametros.append(categoria)
+
+    if termo:
+        filtros.append("(nome LIKE ? OR descricao LIKE ? OR categoria LIKE ?)")
+        like = f"%{termo}%"
+        parametros.extend([like, like, like])
+
+    sql = "SELECT * FROM cardapio"
+    if filtros:
+        sql += " WHERE " + " AND ".join(filtros)
+    sql += " ORDER BY disponivel DESC, categoria ASC, nome ASC"
+
+    dados = con.execute(sql, parametros).fetchall()
     con.close()
     return dados
+
 
 def buscar_prato_id(id):
     con = conectar()
@@ -120,27 +192,30 @@ def buscar_prato_id(id):
     con.close()
     return dado
 
+
 def inserir_prato(nome, categoria, descricao, preco, imagem_url):
     con = conectar()
     con.execute(
         "INSERT INTO cardapio (nome, categoria, descricao, preco, imagem_url, disponivel) VALUES (?, ?, ?, ?, ?, 1)",
-        (nome, categoria, descricao, preco, imagem_url)
+        (nome, categoria, descricao, preco, imagem_url),
     )
     con.commit()
     con.close()
+
 
 def atualizar_prato(id, nome, categoria, descricao, preco, imagem_url, disponivel):
     con = conectar()
     con.execute(
         """
-        UPDATE cardapio 
+        UPDATE cardapio
         SET nome = ?, categoria = ?, descricao = ?, preco = ?, imagem_url = ?, disponivel = ?
         WHERE id = ?
         """,
-        (nome, categoria, descricao, preco, imagem_url, disponivel, id)
+        (nome, categoria, descricao, preco, imagem_url, disponivel, id),
     )
     con.commit()
     con.close()
+
 
 def excluir_prato(id):
     con = conectar()
@@ -148,15 +223,17 @@ def excluir_prato(id):
     con.commit()
     con.close()
 
+
 # --- PEDIDOS / COZINHA ---
 def inserir_pedido(cliente, mesa, prato_id, quantidade, observacao):
     con = conectar()
     con.execute(
         "INSERT INTO pedidos (cliente, mesa, prato_id, quantidade, observacao) VALUES (?, ?, ?, ?, ?)",
-        (cliente, mesa, prato_id, quantidade, observacao)
+        (cliente, mesa, prato_id, quantidade, observacao),
     )
     con.commit()
     con.close()
+
 
 def listar_pedidos():
     con = conectar()
@@ -170,11 +247,14 @@ def listar_pedidos():
     con.close()
     return dados
 
+
 def concluir_pedido(id):
     con = conectar()
     con.execute("UPDATE pedidos SET status = 'Pronto' WHERE id = ?", (id,))
     con.commit()
     con.close()
 
-criar_tabelas()
-popular_iniciais()
+
+if __name__ == "__main__":
+    criar_tabelas()
+    popular_iniciais()

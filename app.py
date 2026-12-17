@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 import database as db
 
 app = Flask(__name__)
-app.secret_key = "restaurante_sabor_brasa_key"
+app.secret_key = "restaurante_Grano_d'Oro_key"
 
 @app.route("/")
 def index():
